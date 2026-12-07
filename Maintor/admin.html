@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maintor | Admin Panel</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <h2 class="logo"><span>M</span> Maintor</h2>
+
+            <p class="menu-title">MAIN MENU</p>
+            <a class="nav-link active" href="#">Dashboard</a>
+            <a class="nav-link" href="#services">Services</a>
+            <a class="nav-link" href="#services">Car Washing</a>
+
+            <div class="admin-profile">
+                <div class="avatar">A</div>
+                <div>
+                    <strong>Admin</strong>
+                    <p>Administrator</p>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <p class="subtitle">ADMIN PANEL</p>
+                    <h1>Service Management</h1>
+                </div>
+                <span class="admin-tag">Maintor Admin</span>
+            </header>
+
+            <section class="welcome">
+                <div>
+                    <h2>Manage Car Wash Services</h2>
+                    <p>Add, edit, delete and manage your services.</p>
+                </div>
+                <button class="btn-primary" onclick="openForm()">
+                    + Add Service
+                </button>
+            </section>
+
+            <section class="stats">
+                <div class="stat-card">
+                    <p>Total Services</p>
+                    <h2 id="totalServices">0</h2>
+                </div>
+                <div class="stat-card">
+                    <p>Available Services</p>
+                    <h2 id="availableServices">0</h2>
+                </div>
+                <div class="stat-card">
+                    <p>Unavailable Services</p>
+                    <h2 id="unavailableServices">0</h2>
+                </div>
+            </section>
+
+            <section class="panel" id="services">
+                <div class="panel-header">
+                    <div>
+                        <h2>Car Washing Services</h2>
+                        <p>Manage your service list here.</p>
+                    </div>
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search services..."
+                    >
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Service</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Duration</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="serviceTable"></tbody>
+                    </table>
+                </div>
+
+                <p id="emptyMessage" class="empty-message" hidden>
+                    No services found.
+                </p>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal" id="serviceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <p class="subtitle">SERVICE DETAILS</p>
+                    <h2 id="formTitle">Add New Service</h2>
+                </div>
+                <button class="close-btn" onclick="closeForm()">×</button>
+            </div>
+
+            <form id="serviceForm">
+                <label for="serviceName">Service Name</label>
+                <input id="serviceName" type="text" required
+                    placeholder="e.g. Premium Car Wash">
+
+                <label for="category">Category</label>
+                <select id="category" required>
+                    <option value="Exterior Wash">Exterior Wash</option>
+                    <option value="Interior Care">Interior Care</option>
+                    <option value="Full Car Wash">Full Car Wash</option>
+                    <option value="Premium Care">Premium Care</option>
+                </select>
+
+                <div class="form-row">
+                    <div>
+                        <label for="price">Price (₹)</label>
+                        <input id="price" type="number" min="1" required
+                            placeholder="299">
+                    </div>
+                    <div>
+                        <label for="duration">Duration</label>
+                        <input id="duration" type="text" required
+                            placeholder="30 min">
+                    </div>
+                </div>
+
+                <label for="status">Availability</label>
+                <select id="status" required>
+                    <option value="Available">Available</option>
+                    <option value="Unavailable">Unavailable</option>
+                </select>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary"
+                        onclick="closeForm()">Cancel</button>
+                    <button type="submit" class="btn-primary"
+                        id="saveButton">Add Service</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

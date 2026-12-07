@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maintor | Partner Dashboard</title>
+    <link rel="stylesheet" href="p.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2 class="logo"><span>M</span> Maintor</h2>
+        <p class="menu-title">PARTNER MENU</p>
+
+        <a href="#dashboard" class="nav-link active">Dashboard</a>
+        <a href="#orders" class="nav-link">My Orders</a>
+        <a href="#earnings" class="nav-link">My Earnings</a>
+        <a href="#profile" class="nav-link">My Profile</a>
+
+        <div class="profile">
+            <div class="avatar">RS</div>
+            <div>
+                <strong>Rahul Sharma</strong>
+                <p>Car Wash Partner</p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">PARTNER PORTAL</p>
+                <h1>Partner Dashboard</h1>
+            </div>
+
+            <div class="partner-status">
+                <span class="online-dot"></span>
+                Available for work
+            </div>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <h2>Hello, Rahul! 👋</h2>
+                <p>Manage your car wash orders and daily work here.</p>
+            </div>
+            <div class="date-box" id="currentDate"></div>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-heading">
+                    <span>Today's Orders</span>
+                    <span class="stat-icon orange">O</span>
+                </div>
+                <h2 id="totalOrders">0</h2>
+                <p>Orders assigned to you</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-heading">
+                    <span>Pending Orders</span>
+                    <span class="stat-icon yellow">P</span>
+                </div>
+                <h2 id="pendingOrders">0</h2>
+                <p>Waiting to be accepted</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-heading">
+                    <span>Completed Orders</span>
+                    <span class="stat-icon green">C</span>
+                </div>
+                <h2 id="completedOrders">0</h2>
+                <p>Successfully completed</p>
+            </div>
+
+            <div class="stat-card" id="earnings">
+                <div class="stat-heading">
+                    <span>Today's Earnings</span>
+                    <span class="stat-icon orange">₹</span>
+                </div>
+                <h2 id="totalEarnings">₹0</h2>
+                <p>From completed orders</p>
+            </div>
+        </section>
+
+        <section class="orders-section" id="orders">
+            <div class="section-header">
+                <div>
+                    <h2>My Orders</h2>
+                    <p>View and manage your assigned car wash jobs.</p>
+                </div>
+                <span class="order-count" id="orderCount">0 Orders</span>
+            </div>
+
+            <div class="filters">
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search customer name..."
+                >
+
+                <select id="statusFilter">
+                    <option value="All">All Orders</option>
+                    <option value="Assigned">Assigned</option>
+                    <option value="Accepted">Accepted</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                </select>
+            </div>
+
+            <div id="ordersContainer" class="orders-grid"></div>
+
+            <p id="emptyMessage" class="empty-message" hidden>
+                No orders match your search.
+            </p>
+        </section>
+
+        <section class="profile-section" id="profile">
+            <div>
+                <p class="eyebrow">YOUR ACCOUNT</p>
+                <h2>Partner Information</h2>
+                <p>Rahul Sharma · Car Wash Partner</p>
+                <p>Nagpur, Maharashtra</p>
+            </div>
+            <span class="verified">✓ Verified Partner</span>
+        </section>
+
+        <footer>
+            <p>© 2026 Maintor. Partner Portal.</p>
+        </footer>
+    </main>
+
+    <script src="p.js"></script>
+</body>
+</html>
